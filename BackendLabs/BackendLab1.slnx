@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="BackendLab1/BackendLab1.csproj" />
+  <Project Path="DBLayer/DBLayer.csproj" Id="e4523a63-5ddc-439e-a25a-86b3f4eadae7" />
+</Solution>
