@@ -21,6 +21,69 @@ namespace DBLayer.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("DBLayer.Models.Allergen", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Allergens");
+                });
+
+            modelBuilder.Entity("DBLayer.Models.Cuisine", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Cuisines");
+                });
+
+            modelBuilder.Entity("DBLayer.Models.Ingredient", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
+
+                    b.ToTable("Ingridients");
+                });
+
             modelBuilder.Entity("DBLayer.Models.Recipe", b =>
                 {
                     b.Property<int>("Id")
@@ -30,6 +93,9 @@ namespace DBLayer.Migrations
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("CookingTime")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("CuisineId")
                         .HasColumnType("int");
 
                     b.Property<string>("Description")
@@ -48,7 +114,125 @@ namespace DBLayer.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("CuisineId");
+
                     b.ToTable("Recipes");
+                });
+
+            modelBuilder.Entity("DBLayer.Models.RecipeAllergen", b =>
+                {
+                    b.Property<int>("RecipeId")
+                        .HasColumnType("int")
+                        .HasColumnOrder(0);
+
+                    b.Property<int>("AllergenId")
+                        .HasColumnType("int")
+                        .HasColumnOrder(1);
+
+                    b.HasKey("RecipeId", "AllergenId");
+
+                    b.HasIndex("AllergenId");
+
+                    b.ToTable("RecipeAllergens");
+                });
+
+            modelBuilder.Entity("DBLayer.Models.RecipeIngredient", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("IngredientId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Measurement")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("Quantity")
+                        .HasColumnType("decimal(10, 2)");
+
+                    b.Property<int>("RecipeId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("IngredientId");
+
+                    b.HasIndex("RecipeId");
+
+                    b.ToTable("RecipeIngredients");
+                });
+
+            modelBuilder.Entity("DBLayer.Models.Recipe", b =>
+                {
+                    b.HasOne("DBLayer.Models.Cuisine", "Cuisine")
+                        .WithMany("Recipes")
+                        .HasForeignKey("CuisineId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("Cuisine");
+                });
+
+            modelBuilder.Entity("DBLayer.Models.RecipeAllergen", b =>
+                {
+                    b.HasOne("DBLayer.Models.Allergen", "Allergen")
+                        .WithMany("RecipeAllergens")
+                        .HasForeignKey("AllergenId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("DBLayer.Models.Recipe", "Recipe")
+                        .WithMany("RecipeAllergens")
+                        .HasForeignKey("RecipeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Allergen");
+
+                    b.Navigation("Recipe");
+                });
+
+            modelBuilder.Entity("DBLayer.Models.RecipeIngredient", b =>
+                {
+                    b.HasOne("DBLayer.Models.Ingredient", "Ingredient")
+                        .WithMany("RecipeIngredients")
+                        .HasForeignKey("IngredientId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("DBLayer.Models.Recipe", "Recipe")
+                        .WithMany("RecipeIngredients")
+                        .HasForeignKey("RecipeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Ingredient");
+
+                    b.Navigation("Recipe");
+                });
+
+            modelBuilder.Entity("DBLayer.Models.Allergen", b =>
+                {
+                    b.Navigation("RecipeAllergens");
+                });
+
+            modelBuilder.Entity("DBLayer.Models.Cuisine", b =>
+                {
+                    b.Navigation("Recipes");
+                });
+
+            modelBuilder.Entity("DBLayer.Models.Ingredient", b =>
+                {
+                    b.Navigation("RecipeIngredients");
+                });
+
+            modelBuilder.Entity("DBLayer.Models.Recipe", b =>
+                {
+                    b.Navigation("RecipeAllergens");
+
+                    b.Navigation("RecipeIngredients");
                 });
 #pragma warning restore 612, 618
         }

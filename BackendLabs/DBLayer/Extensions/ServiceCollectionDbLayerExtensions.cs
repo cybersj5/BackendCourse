@@ -14,6 +14,9 @@ namespace DBLayer.Extensions
         {
             services.AddDbContext<RecipeContext>(options => options.UseSqlServer(connectionString));
             services.AddScoped<IRecipeRepo, RecipeRepo>();
+            services.AddScoped<IIngredientRepo, IngredientRepo>();
+            services.AddScoped<ICuisineRepo, CuisineRepo>();
+            services.AddScoped<IAllergenRepo, AllergenRepo>();
 
             return services;
         }

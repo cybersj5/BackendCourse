@@ -22,5 +22,13 @@ namespace DBLayer.Models
         public int CookingTime { get; set; }
 
         public int Difficulty { get; set; } = 1;
+
+        [ForeignKey(nameof(CuisineId))]
+        public Cuisine? Cuisine { get; set; }
+
+        public int? CuisineId { get; set; }
+
+        public ICollection<RecipeAllergen>? RecipeAllergens { get; set; }
+        public ICollection<RecipeIngredient>? RecipeIngredients { get; set; }
     }
 }

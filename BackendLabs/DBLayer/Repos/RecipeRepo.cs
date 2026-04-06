@@ -16,25 +16,31 @@ namespace DBLayer.Repos
             _context = context;
         }
 
-        public async Task<Recipe> GetRecipe(int recipeId)
+        // Обновляем чтение с подгрузкой связей
+        public async Task<Recipe?> GetRecipe(int recipeId)
         {
-            return await _context.Recipes.FindAsync(recipeId);
+            return await _context.Recipes
+                .Include(r => r.Cuisine)
+                .Include(r => r.RecipeAllergens!)
+                    .ThenInclude(ra => ra!.Allergen)
+                .Include(r => r.RecipeIngredients!)
+                    .ThenInclude(ri => ri.Ingredient)
+                .FirstOrDefaultAsync(r => r.Id == recipeId);
         }
+
         public async Task<IEnumerable<Recipe>> GetAllRecipes()
         {
-            return await _context.Recipes.ToListAsync();
+            return await _context.Recipes
+                .Include(r => r.Cuisine)
+                .Include(r => r.RecipeAllergens!).ThenInclude(ra => ra!.Allergen)
+                .Include(r => r.RecipeIngredients!).ThenInclude(ri => ri.Ingredient)
+                .ToListAsync();
         }
+
         public async Task<Recipe> CreateRecipe(Recipe recipe)
         {
-            if (recipe == null)
-            {
-                throw new ArgumentNullException(nameof(recipe));
-            }
-
             _context.Recipes.Add(recipe);
-            
             await _context.SaveChangesAsync();
-            
             return recipe;
         }
         public async Task<Recipe> UpdateRecipe(Recipe recipe)
