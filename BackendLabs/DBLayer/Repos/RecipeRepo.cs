@@ -81,6 +81,16 @@ namespace DBLayer.Repos
             }
         }
 
+        public IQueryable<Recipe> GetRecipesQuery()
+        {
+            return _context.Recipes
+                .AsNoTracking()
+                .AsSplitQuery()
+                .Include(r => r.Cuisine)
+                .Include(r => r.RecipeAllergens).ThenInclude(ra => ra.Allergen)
+                .Include(r => r.RecipeIngredients).ThenInclude(ri => ri.Ingredient);
+        }
+
         private async Task<bool> RecipeExists(int id)
         {
             return await _context.Recipes.AnyAsync(e => e.Id == id);

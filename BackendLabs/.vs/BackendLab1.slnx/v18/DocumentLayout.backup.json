@@ -1,0 +1,156 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\cybersj\\Desktop\\Backend\\BackendCourse\\BackendLabs\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F9D65B1F-9914-B8D9-9461-EB95F5A02638}|BackendLab1\\BackendLab1.csproj|c:\\users\\cybersj\\desktop\\backend\\backendcourse\\backendlabs\\backendlab1\\controllers\\ingredientcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F9D65B1F-9914-B8D9-9461-EB95F5A02638}|BackendLab1\\BackendLab1.csproj|solutionrelative:backendlab1\\controllers\\ingredientcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E4523A63-5DDC-439E-A25A-86B3F4EADAE7}|DBLayer\\DBLayer.csproj|c:\\users\\cybersj\\desktop\\backend\\backendcourse\\backendlabs\\dblayer\\repos\\ingredientrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E4523A63-5DDC-439E-A25A-86B3F4EADAE7}|DBLayer\\DBLayer.csproj|solutionrelative:dblayer\\repos\\ingredientrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E4523A63-5DDC-439E-A25A-86B3F4EADAE7}|DBLayer\\DBLayer.csproj|c:\\users\\cybersj\\desktop\\backend\\backendcourse\\backendlabs\\dblayer\\abstractions\\iingredientrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E4523A63-5DDC-439E-A25A-86B3F4EADAE7}|DBLayer\\DBLayer.csproj|solutionrelative:dblayer\\abstractions\\iingredientrepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E4523A63-5DDC-439E-A25A-86B3F4EADAE7}|DBLayer\\DBLayer.csproj|c:\\users\\cybersj\\desktop\\backend\\backendcourse\\backendlabs\\dblayer\\abstractions\\ireciperepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E4523A63-5DDC-439E-A25A-86B3F4EADAE7}|DBLayer\\DBLayer.csproj|solutionrelative:dblayer\\abstractions\\ireciperepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F9D65B1F-9914-B8D9-9461-EB95F5A02638}|BackendLab1\\BackendLab1.csproj|c:\\users\\cybersj\\desktop\\backend\\backendcourse\\backendlabs\\backendlab1\\controllers\\recipecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F9D65B1F-9914-B8D9-9461-EB95F5A02638}|BackendLab1\\BackendLab1.csproj|solutionrelative:backendlab1\\controllers\\recipecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F9D65B1F-9914-B8D9-9461-EB95F5A02638}|BackendLab1\\BackendLab1.csproj|c:\\users\\cybersj\\desktop\\backend\\backendcourse\\backendlabs\\backendlab1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F9D65B1F-9914-B8D9-9461-EB95F5A02638}|BackendLab1\\BackendLab1.csproj|solutionrelative:backendlab1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{E4523A63-5DDC-439E-A25A-86B3F4EADAE7}|DBLayer\\DBLayer.csproj|c:\\users\\cybersj\\desktop\\backend\\backendcourse\\backendlabs\\dblayer\\repos\\reciperepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E4523A63-5DDC-439E-A25A-86B3F4EADAE7}|DBLayer\\DBLayer.csproj|solutionrelative:dblayer\\repos\\reciperepo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F9D65B1F-9914-B8D9-9461-EB95F5A02638}|BackendLab1\\BackendLab1.csproj|c:\\users\\cybersj\\desktop\\backend\\backendcourse\\backendlabs\\backendlab1\\odata\\odataconfigurator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F9D65B1F-9914-B8D9-9461-EB95F5A02638}|BackendLab1\\BackendLab1.csproj|solutionrelative:backendlab1\\odata\\odataconfigurator.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "IngredientController.cs",
+              "DocumentMoniker": "C:\\Users\\cybersj\\Desktop\\Backend\\BackendCourse\\BackendLabs\\BackendLab1\\Controllers\\IngredientController.cs",
+              "RelativeDocumentMoniker": "BackendLab1\\Controllers\\IngredientController.cs",
+              "ToolTip": "C:\\Users\\cybersj\\Desktop\\Backend\\BackendCourse\\BackendLabs\\BackendLab1\\Controllers\\IngredientController.cs",
+              "RelativeToolTip": "BackendLab1\\Controllers\\IngredientController.cs",
+              "ViewState": "AgIAACgAAAAAAAAAAAAswCcAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-12T15:42:05.304Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "IngredientRepo.cs",
+              "DocumentMoniker": "C:\\Users\\cybersj\\Desktop\\Backend\\BackendCourse\\BackendLabs\\DBLayer\\Repos\\IngredientRepo.cs",
+              "RelativeDocumentMoniker": "DBLayer\\Repos\\IngredientRepo.cs",
+              "ToolTip": "C:\\Users\\cybersj\\Desktop\\Backend\\BackendCourse\\BackendLabs\\DBLayer\\Repos\\IngredientRepo.cs",
+              "RelativeToolTip": "DBLayer\\Repos\\IngredientRepo.cs",
+              "ViewState": "AgIAAC8AAAAAAAAAAAAmwEMAAABMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-12T15:08:19.895Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "IIngredientRepo.cs",
+              "DocumentMoniker": "C:\\Users\\cybersj\\Desktop\\Backend\\BackendCourse\\BackendLabs\\DBLayer\\Abstractions\\IIngredientRepo.cs",
+              "RelativeDocumentMoniker": "DBLayer\\Abstractions\\IIngredientRepo.cs",
+              "ToolTip": "C:\\Users\\cybersj\\Desktop\\Backend\\BackendCourse\\BackendLabs\\DBLayer\\Abstractions\\IIngredientRepo.cs",
+              "RelativeToolTip": "DBLayer\\Abstractions\\IIngredientRepo.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAAwBEAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-12T15:07:08.326Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "RecipeController.cs",
+              "DocumentMoniker": "C:\\Users\\cybersj\\Desktop\\Backend\\BackendCourse\\BackendLabs\\BackendLab1\\Controllers\\RecipeController.cs",
+              "RelativeDocumentMoniker": "BackendLab1\\Controllers\\RecipeController.cs",
+              "ToolTip": "C:\\Users\\cybersj\\Desktop\\Backend\\BackendCourse\\BackendLabs\\BackendLab1\\Controllers\\RecipeController.cs",
+              "RelativeToolTip": "BackendLab1\\Controllers\\RecipeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-12T13:33:47.594Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "IRecipeRepo.cs",
+              "DocumentMoniker": "C:\\Users\\cybersj\\Desktop\\Backend\\BackendCourse\\BackendLabs\\DBLayer\\Abstractions\\IRecipeRepo.cs",
+              "RelativeDocumentMoniker": "DBLayer\\Abstractions\\IRecipeRepo.cs",
+              "ToolTip": "C:\\Users\\cybersj\\Desktop\\Backend\\BackendCourse\\BackendLabs\\DBLayer\\Abstractions\\IRecipeRepo.cs",
+              "RelativeToolTip": "DBLayer\\Abstractions\\IRecipeRepo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAtAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-12T13:30:17.343Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "RecipeRepo.cs",
+              "DocumentMoniker": "C:\\Users\\cybersj\\Desktop\\Backend\\BackendCourse\\BackendLabs\\DBLayer\\Repos\\RecipeRepo.cs",
+              "RelativeDocumentMoniker": "DBLayer\\Repos\\RecipeRepo.cs",
+              "ToolTip": "C:\\Users\\cybersj\\Desktop\\Backend\\BackendCourse\\BackendLabs\\DBLayer\\Repos\\RecipeRepo.cs",
+              "RelativeToolTip": "DBLayer\\Repos\\RecipeRepo.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAAwCoAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-12T07:05:44.557Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\cybersj\\Desktop\\Backend\\BackendCourse\\BackendLabs\\BackendLab1\\Program.cs",
+              "RelativeDocumentMoniker": "BackendLab1\\Program.cs",
+              "ToolTip": "C:\\Users\\cybersj\\Desktop\\Backend\\BackendCourse\\BackendLabs\\BackendLab1\\Program.cs",
+              "RelativeToolTip": "BackendLab1\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-12T07:03:39.534Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ODataConfigurator.cs",
+              "DocumentMoniker": "C:\\Users\\cybersj\\Desktop\\Backend\\BackendCourse\\BackendLabs\\BackendLab1\\OData\\ODataConfigurator.cs",
+              "RelativeDocumentMoniker": "BackendLab1\\OData\\ODataConfigurator.cs",
+              "ToolTip": "C:\\Users\\cybersj\\Desktop\\Backend\\BackendCourse\\BackendLabs\\BackendLab1\\OData\\ODataConfigurator.cs",
+              "RelativeToolTip": "BackendLab1\\OData\\ODataConfigurator.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-12T06:56:38.356Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

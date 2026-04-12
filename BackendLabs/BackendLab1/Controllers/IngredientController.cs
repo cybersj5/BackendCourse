@@ -37,21 +37,34 @@ namespace BackendLab1.Controllers
             return Ok(new IngredientDto { Id = item.Id, Name = item.Name });
         }
 
+        // Старый метод без query-параметров
+
+        //[HttpGet("{id}/recipes")]
+        //public async Task<ActionResult<RecipeDto>> GetRecipesById(int id)
+        //{
+        //    // 1. Проверяем, существует ли ингредиент
+        //    var ingredient = await _ingredientRepo.GetByIdAsync(id);
+        //    if (ingredient == null)
+        //        return NotFound($"Ингредиент с ID {id} не найден.");
+
+        //    // 2. Получаем рецепты из репозитория
+        //    var recipes = await _ingredientRepo.GetRecipesById(id);
+
+        //    // 3. Маппим в DTO (формат идентичен задаче C)
+        //    var dtos = recipes.Select(MapToRecipeResponseDto).ToList();
+
+        //    return Ok(dtos);
+        //}
+
         [HttpGet("{id}/recipes")]
-        public async Task<ActionResult<RecipeDto>> GetRecipesById(int id)
+        public async Task<IActionResult> GetRecipesByIngredient(int id, [FromQuery] string? include, [FromQuery] string? select)
         {
-            // 1. Проверяем, существует ли ингредиент
             var ingredient = await _ingredientRepo.GetByIdAsync(id);
             if (ingredient == null)
-                return NotFound($"Ингредиент с ID {id} не найден.");
+                return NotFound();
 
-            // 2. Получаем рецепты из репозитория
-            var recipes = await _ingredientRepo.GetRecipesById(id);
-
-            // 3. Маппим в DTO (формат идентичен задаче C)
-            var dtos = recipes.Select(MapToRecipeResponseDto).ToList();
-
-            return Ok(dtos);
+            var recipes = await _ingredientRepo.GetRecipesByIngredientIdAsync(id, include, select);
+            return Ok(recipes);
         }
 
         [HttpPost]
@@ -93,6 +106,8 @@ namespace BackendLab1.Controllers
             _ingredientRepo.Delete(item);
             return NoContent();
         }
+
+        
 
         private static RecipeResponseDto MapToRecipeResponseDto(Recipe recipe)
         {

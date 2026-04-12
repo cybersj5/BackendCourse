@@ -12,5 +12,6 @@ namespace DBLayer.Abstractions
         Task<Recipe> CreateRecipe(Recipe recipe); 
         Task<Recipe> UpdateRecipe(Recipe recipe);
         Task DeleteRecipe(int recipeId);
+        IQueryable<Recipe> GetRecipesQuery();
     }
 }

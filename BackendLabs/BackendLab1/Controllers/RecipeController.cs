@@ -5,6 +5,9 @@ using DBLayer.Models;
 using DBLayer.Repos;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.ActionConstraints;
+using Microsoft.AspNetCore.OData.Query;
+using Microsoft.AspNetCore.OData.Routing.Controllers;
 
 namespace BackendLab1.Controllers
 {
@@ -29,12 +32,21 @@ namespace BackendLab1.Controllers
             _ingredientRepo = ingredientRepo;
         }
 
+
+        // Обычный GET без использования OData
+        //[HttpGet]
+        //public async Task<ActionResult<IEnumerable<RecipeResponseDto>>> GetRecipes()
+        //{
+        //    var recipes = await _recipeRepo.GetAllRecipes();
+        //    var dtos = recipes.Select(MapToResponseDto).ToList();
+        //    return Ok(dtos);
+        //}
+
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<RecipeResponseDto>>> GetRecipes()
+        [EnableQuery(PageSize = 2)]
+        public IActionResult GetRecipes()
         {
-            var recipes = await _recipeRepo.GetAllRecipes();
-            var dtos = recipes.Select(MapToResponseDto).ToList();
-            return Ok(dtos);
+            return Ok(_recipeRepo.GetRecipesQuery());
         }
 
         [HttpGet("{id}")]

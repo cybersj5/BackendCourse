@@ -14,5 +14,7 @@ namespace DBLayer.Abstractions
         void Delete(Ingredient ingredient);
         Task<bool> ExistsByNameAsync(string name);
         Task<IEnumerable<Recipe>> GetRecipesById(int id);
+        
+        Task<IEnumerable<object>> GetRecipesByIngredientIdAsync(int ingredientId, string? include, string? select);
     }
 }

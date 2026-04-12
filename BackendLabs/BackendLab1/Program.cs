@@ -1,8 +1,11 @@
 using BackendLab1;
+using BackendLab1.OData;
 using DBLayer;
 using DBLayer.Extensions;
+using Microsoft.AspNetCore.OData;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.OpenApi;
+using System.Text.Json.Serialization;
 
 public partial class Program
 {
@@ -13,6 +16,23 @@ public partial class Program
         // Add services to the container.
 
         builder.Services.AddControllers();
+
+        builder.Services.AddControllers()
+            .AddJsonOptions(options =>
+            {
+                // Игнорировать циклические ссылки (вместо выброса исключения)
+                options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
+            })
+            .AddOData(options => options
+                .Select()
+                .Filter()
+                .OrderBy()
+                .Expand()
+                .Count()
+                .SetMaxTop(100)
+                // Вызываем метод из отдельного файла
+                .AddRouteComponents("api", ODataConfigurator.GetEdmModel())
+            );
 
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen(c =>
