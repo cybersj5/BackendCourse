@@ -1,4 +1,6 @@
-﻿using System;
+﻿
+using Microsoft.AspNetCore.Identity;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -27,6 +29,11 @@ namespace DBLayer.Models
         public Cuisine? Cuisine { get; set; }
 
         public int? CuisineId { get; set; }
+
+        [ForeignKey(nameof(AuthorId))]
+        public IdentityUser? Author { get; set; }
+
+        public string AuthorId { get; set; } = default!;
 
         public ICollection<RecipeAllergen>? RecipeAllergens { get; set; }
         public ICollection<RecipeIngredient>? RecipeIngredients { get; set; }

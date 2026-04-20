@@ -17,6 +17,7 @@ namespace BackendLab1.Dtos
 
         [Range(1, 5, ErrorMessage = "Сложность должна быть от 1 до 5.")]
         public int Difficulty { get; set; } = 1;
+        
 
         public int? CuisineId { get; set; }
         public string? CuisineName { get; set; }
@@ -52,6 +53,7 @@ namespace BackendLab1.Dtos
         public string Description { get; set; } = default!;
         public int CookingTime { get; set; }
         public int Difficulty { get; set; }
+        public UserDto? Author { get; set; }
 
         // Вложенные объекты
         public CuisineDto? Cuisine { get; set; }

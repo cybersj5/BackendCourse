@@ -20,6 +20,7 @@ namespace DBLayer.Repos
         public async Task<Recipe?> GetRecipe(int recipeId)
         {
             return await _context.Recipes
+                .Include(r => r.Author)
                 .Include(r => r.Cuisine)
                 .Include(r => r.RecipeAllergens!)
                     .ThenInclude(ra => ra!.Allergen)
@@ -86,6 +87,7 @@ namespace DBLayer.Repos
             return _context.Recipes
                 .AsNoTracking()
                 .AsSplitQuery()
+                .Include(r => r.Author)
                 .Include(r => r.Cuisine)
                 .Include(r => r.RecipeAllergens).ThenInclude(ra => ra.Allergen)
                 .Include(r => r.RecipeIngredients).ThenInclude(ri => ri.Ingredient);

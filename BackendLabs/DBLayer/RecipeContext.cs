@@ -1,4 +1,6 @@
 ﻿using DBLayer.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -6,7 +8,7 @@ using System.Text;
 
 namespace DBLayer
 {
-    public class RecipeContext : DbContext
+    public class RecipeContext : IdentityDbContext<IdentityUser>
     {
         public RecipeContext(DbContextOptions<RecipeContext> options) : base(options) { }
         public DbSet<Recipe> Recipes { get; set; }
@@ -17,9 +19,17 @@ namespace DBLayer
         public DbSet<RecipeIngredient> RecipeIngredients { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
+
             modelBuilder.Entity<Recipe>(entity =>
             {
                 entity.HasKey(e => e.Id);
+
+                // Настройка связи
+                entity.HasOne(r => r.Author)
+                      .WithMany() // У IdentityUser нет навигационного свойства Recipes по умолчанию, поэтому оставляем пустым или добавляем кастомного юзера
+                      .HasForeignKey(r => r.AuthorId)
+                      .OnDelete(DeleteBehavior.Restrict); // Чтобы не удалять рецепты при удалении аккаунта
 
                 entity.Property(e => e.Title)
                 .HasMaxLength(255)

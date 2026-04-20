@@ -1,9 +1,12 @@
 ﻿using BackendLab1.Dtos;
+using BackendLab1.Extensions;
 using DBLayer.Abstractions;
 using DBLayer.Enums;
 using DBLayer.Models;
 using DBLayer.Repos;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ActionConstraints;
 using Microsoft.AspNetCore.OData.Query;
@@ -19,17 +22,21 @@ namespace BackendLab1.Controllers
         private readonly ICuisineRepo _cuisineRepo;
         private readonly IAllergenRepo _allergenRepo;
         private readonly IIngredientRepo _ingredientRepo;
+        // UserManager нужен, если мы хотим получать данные юзера (имя, email) для ответа
+        private readonly UserManager<IdentityUser> _userManager;
 
         public RecipeController(
             IRecipeRepo recipeRepo,
             ICuisineRepo cuisineRepo,
             IAllergenRepo allergenRepo,
-            IIngredientRepo ingredientRepo)
+            IIngredientRepo ingredientRepo,
+            UserManager<IdentityUser> userManager)
         {
             _recipeRepo = recipeRepo;
             _cuisineRepo = cuisineRepo;
             _allergenRepo = allergenRepo;
             _ingredientRepo = ingredientRepo;
+            _userManager = userManager;
         }
 
 
@@ -43,7 +50,7 @@ namespace BackendLab1.Controllers
         //}
 
         [HttpGet]
-        [EnableQuery(PageSize = 2)]
+        [EnableQuery(PageSize = 10)]
         public IActionResult GetRecipes()
         {
             return Ok(_recipeRepo.GetRecipesQuery());
@@ -60,33 +67,38 @@ namespace BackendLab1.Controllers
 
 
         [HttpPost]
+        [Authorize]
         public async Task<ActionResult<RecipeResponseDto>> CreateRecipe([FromBody] CreateRecipeRequestDto dto)
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            // 1. Проверяем, существует ли кухня
+            // 1. Получаем ID текущего авторизованного пользователя
+            string currentUserId = User.GetUserId();
+
+            // 2. Проверяем, существует ли пользователь (на всякий случай)
+            var user = await _userManager.FindByIdAsync(currentUserId);
+            if (user == null)
+                return Unauthorized("User not found.");
+
+            // 3. Валидация связей (Кухня, Аллергены, Ингредиенты)
             var cuisineExists = await _cuisineRepo.GetByIdAsync(dto.CuisineId);
             if (cuisineExists == null)
                 return BadRequest($"Кухня с ID {dto.CuisineId} не найдена.");
 
-            // 2. Проверяем аллергены
             if (dto.AllergenIds.Any())
             {
                 var allergens = await _allergenRepo.GetAllAsync();
-                var validAllergenIds = allergens.Select(a => a.Id).ToList();
-
+                var validAllergenIds = allergens.Select(a => a.Id).ToHashSet();
                 var invalidIds = dto.AllergenIds.Where(id => !validAllergenIds.Contains(id));
                 if (invalidIds.Any())
                     return BadRequest($"Аллергены с ID {string.Join(", ", invalidIds)} не найдены.");
             }
 
-            // 3. Проверяем ингредиенты
             if (dto.Ingredients.Any())
             {
                 var ingredients = await _ingredientRepo.GetAllAsync();
-                var validIngIds = ingredients.Select(i => i.Id).ToList();
-
+                var validIngIds = ingredients.Select(i => i.Id).ToHashSet();
                 var invalidIngIds = dto.Ingredients.Where(i => !validIngIds.Contains(i.IngredientId));
                 if (invalidIngIds.Any())
                     return BadRequest($"Ингредиенты с ID {string.Join(", ", invalidIngIds.Select(i => i.IngredientId))} не найдены.");
@@ -101,7 +113,10 @@ namespace BackendLab1.Controllers
                 Difficulty = dto.Difficulty,
                 CuisineId = dto.CuisineId,
 
-                // Связи: создаем промежуточные сущности
+                // 👇 ВАЖНО: Устанавливаем автора из токена!
+                AuthorId = currentUserId,
+
+                // Связи
                 RecipeAllergens = dto.AllergenIds.Select(id => new RecipeAllergen
                 {
                     AllergenId = id
@@ -111,23 +126,34 @@ namespace BackendLab1.Controllers
                 {
                     IngredientId = i.IngredientId,
                     Quantity = i.Quantity,
-                    Measurement = (MeasurementEnum)i.Measurement // Кастуем int в enum
+                    Measurement = (MeasurementEnum)i.Measurement
                 }).ToList()
             };
 
             // 5. Сохраняем
             var created = await _recipeRepo.CreateRecipe(recipeEntity);
 
-            // Возвращаем DTO с полным заполнением
             return CreatedAtAction(nameof(GetRecipe), new { id = created.Id }, MapToResponseDto(created));
         }
 
         [HttpPut("{id}")]
+        [Authorize]
         public async Task<IActionResult> UpdateRecipe(int id, RecipeDto recipeDto)
         {
             if (!ModelState.IsValid)
             {
                 return BadRequest(ModelState);
+            }
+
+            string currentUserId = User.GetUserId();
+
+            var recipe = await _recipeRepo.GetRecipe(id);
+            if (recipe == null) return NotFound();
+
+            // ПРОВЕРКА ПРАВ: Только автор может менять
+            if (recipe.AuthorId != currentUserId)
+            {
+                return Forbid(); // Возвращает HTTP 403
             }
 
             var recipeModel = new Recipe
@@ -151,9 +177,20 @@ namespace BackendLab1.Controllers
             }
         }
 
+        [Authorize]
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteRecipe(int id)
         {
+            string currentUserId = User.GetUserId();
+
+            var recipe = await _recipeRepo.GetRecipe(id);
+            if (recipe == null) return NotFound();
+
+            // ПРОВЕРКА ПРАВ
+            if (recipe.AuthorId != currentUserId)
+            {
+                return Forbid(); // HTTP 403
+            }
             await _recipeRepo.DeleteRecipe(id);
             return NoContent();
         }
@@ -178,6 +215,15 @@ namespace BackendLab1.Controllers
                 Description = recipe.Description,
                 CookingTime = recipe.CookingTime,
                 Difficulty = recipe.Difficulty,
+
+                // Заполняем автора
+                Author = recipe.Author != null ? new UserDto
+                {
+                    Id = recipe.Author.Id,
+                    UserName = recipe.Author.UserName,
+                    Email = recipe.Author.Email
+                } : null,
+
 
                 Cuisine = recipe.Cuisine != null ? new CuisineDto
                 {

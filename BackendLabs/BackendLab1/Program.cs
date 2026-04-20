@@ -1,10 +1,16 @@
 using BackendLab1;
 using BackendLab1.OData;
+using BackendLab1.Services;
 using DBLayer;
 using DBLayer.Extensions;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.OData;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using System.Text;
 using System.Text.Json.Serialization;
 
 public partial class Program
@@ -12,6 +18,37 @@ public partial class Program
     private static void Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
+
+        // Add Authorization
+
+        builder.Services.AddIdentity<IdentityUser, IdentityRole>()
+            .AddEntityFrameworkStores<RecipeContext>()
+            .AddDefaultTokenProviders();
+
+        // Настройка JWT (пример)
+        var jwtSettings = builder.Configuration.GetSection("JwtSettings");
+        var key = Encoding.UTF8.GetBytes(jwtSettings["SecretKey"]);
+
+        builder.Services.AddAuthentication(options =>
+        {
+            options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+            options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+        })
+        .AddJwtBearer(options =>
+        {
+            options.TokenValidationParameters = new TokenValidationParameters
+            {
+                ValidateIssuer = true,
+                ValidateAudience = true,
+                ValidateLifetime = true,
+                ValidateIssuerSigningKey = true,
+                ValidIssuer = jwtSettings["Issuer"],
+                ValidAudience = jwtSettings["Audience"],
+                IssuerSigningKey = new SymmetricSecurityKey(key)
+            };
+        });
+
+        builder.Services.AddAuthorization(); // Включает поддержку [Authorize]
 
         // Add services to the container.
 
@@ -23,26 +60,42 @@ public partial class Program
                 // Игнорировать циклические ссылки (вместо выброса исключения)
                 options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
             })
-            .AddOData(options => options
-                .Select()
-                .Filter()
-                .OrderBy()
-                .Expand()
-                .Count()
-                .SetMaxTop(100)
-                // Вызываем метод из отдельного файла
-                .AddRouteComponents("api", ODataConfigurator.GetEdmModel())
-            );
+            .AddOData(options =>
+            {
+                options.EnableQueryFeatures();
+                options.Count().Filter().OrderBy().Expand().Select().SetMaxTop(100);
+
+                // 3. Регистрируем EDM-модель
+                options.AddRouteComponents("api", ODataConfigurator.GetEdmModel());
+            });
 
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen(c =>
         {
             c.SwaggerDoc("v1", new OpenApiInfo { Title = "FileUpload API", Version = "v1" });
+
+            // 1. ОПИСАНИЕ: Говорим Swagger-у, какой тип авторизации мы используем
+            c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+            {
+                In = ParameterLocation.Header,      // Токен будет в заголовке
+                Name = "Authorization",             // Имя заголовка
+                Type = SecuritySchemeType.Http,     // Тип - HTTP
+                Scheme = "Bearer",                  // Схема - Bearer
+                BearerFormat = "JWT",               // Формат - JWT
+                Description = "Введите ваш JWT токен"
+            });
+
+            // 2. НОВЫЙ ПАТТЕРН для .NET 10 — используем делегат и OpenApiSecuritySchemeReference
+            c.AddSecurityRequirement(document => new OpenApiSecurityRequirement
+            {
+                [new OpenApiSecuritySchemeReference("Bearer", document)] = new List<string>()
+            });
         });
 
         var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
         builder.Services.AddRecipeRepos(connectionString);
+        builder.Services.AddScoped<ITokenService, TokenService>();
 
         var app = builder.Build();
 
@@ -72,6 +125,7 @@ public partial class Program
 
         app.UseHttpsRedirection();
 
+        app.UseAuthentication();
         app.UseAuthorization();
 
         app.MapControllers();
