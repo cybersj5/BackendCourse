@@ -25,6 +25,15 @@ namespace DBLayer.Repos
         {
             return await _context.Allergens.FindAsync(id);
         }
+        public async Task<Allergen> GetByNameAsync(string name)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                return null;
+
+            return await _context.Allergens
+                .AsNoTracking() // 👈 Оптимизация: не отслеживать изменения
+                .FirstOrDefaultAsync(a => a.Name == name);
+        }
 
         public async Task<Allergen> AddAsync(Allergen allergen)
         {
@@ -49,5 +58,6 @@ namespace DBLayer.Repos
         {
             return await _context.Allergens.AnyAsync(c => c.Name == name);
         }
+        
     }
 }

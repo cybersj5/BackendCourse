@@ -3,6 +3,7 @@ using BackendLab1.OData;
 using BackendLab1.Services;
 using DBLayer;
 using DBLayer.Extensions;
+using Hangfire;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.OData;
@@ -92,10 +93,24 @@ public partial class Program
             });
         });
 
+        // 1. Добавляем Hangfire
+        builder.Services.AddHangfire(config => config
+            .SetDataCompatibilityLevel(CompatibilityLevel.Version_180)
+            .UseSimpleAssemblyNameTypeSerializer()
+            .UseRecommendedSerializerSettings()
+            .UseSqlServerStorage(builder.Configuration.GetConnectionString("HangfireConnection")));
+
+        // 2. Добавляем сервер обработки задач (воркер)
+        builder.Services.AddHangfireServer();
+
+        // 3. Регистрируем HttpClient для вызова OpenRouter
+        builder.Services.AddHttpClient<IOpenRouterService, OpenRouterService>();
+
         var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
         builder.Services.AddRecipeRepos(connectionString);
         builder.Services.AddScoped<ITokenService, TokenService>();
+        builder.Services.AddScoped<IRecipeGenerationService, RecipeGenerationService>();
 
         var app = builder.Build();
 
@@ -112,6 +127,7 @@ public partial class Program
         {
             app.UseSwagger();
             app.UseSwaggerUI();
+            app.UseHangfireDashboard("/hangfire");
         }
 
         if (builder.Environment.IsDevelopment())

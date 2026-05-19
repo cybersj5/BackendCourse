@@ -9,6 +9,7 @@ namespace DBLayer.Abstractions
     {
         Task<IEnumerable<Allergen>> GetAllAsync();
         Task<Allergen?> GetByIdAsync(int id);
+        Task<Allergen> GetByNameAsync(string name);
         Task<Allergen> AddAsync(Allergen allergen);
         void Update(Allergen allergen);
         void Delete(Allergen allergen);

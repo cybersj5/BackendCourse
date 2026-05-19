@@ -1,9 +1,10 @@
 ﻿using BackendLab1.Dtos;
 using BackendLab1.Extensions;
+using BackendLab1.Services;
 using DBLayer.Abstractions;
 using DBLayer.Enums;
 using DBLayer.Models;
-using DBLayer.Repos;
+using Hangfire;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Identity;
@@ -22,6 +23,7 @@ namespace BackendLab1.Controllers
         private readonly ICuisineRepo _cuisineRepo;
         private readonly IAllergenRepo _allergenRepo;
         private readonly IIngredientRepo _ingredientRepo;
+        private readonly IRecipeGenerationService _generationService;
         // UserManager нужен, если мы хотим получать данные юзера (имя, email) для ответа
         private readonly UserManager<IdentityUser> _userManager;
 
@@ -30,13 +32,15 @@ namespace BackendLab1.Controllers
             ICuisineRepo cuisineRepo,
             IAllergenRepo allergenRepo,
             IIngredientRepo ingredientRepo,
-            UserManager<IdentityUser> userManager)
+            UserManager<IdentityUser> userManager,
+            IRecipeGenerationService generationService)
         {
             _recipeRepo = recipeRepo;
             _cuisineRepo = cuisineRepo;
             _allergenRepo = allergenRepo;
             _ingredientRepo = ingredientRepo;
             _userManager = userManager;
+            _generationService = generationService;
         }
 
 
@@ -113,7 +117,7 @@ namespace BackendLab1.Controllers
                 Difficulty = dto.Difficulty,
                 CuisineId = dto.CuisineId,
 
-                // 👇 ВАЖНО: Устанавливаем автора из токена!
+                // Устанавливаем автора из токена!
                 AuthorId = currentUserId,
 
                 // Связи
@@ -193,6 +197,28 @@ namespace BackendLab1.Controllers
             }
             await _recipeRepo.DeleteRecipe(id);
             return NoContent();
+        }
+
+        [Authorize]
+        [HttpPost("generate")]
+        public async Task<IActionResult> GenerateRecipe([FromBody] GenerateRequestDto request)
+        {
+            if (string.IsNullOrWhiteSpace(request.Prompt))
+                return BadRequest("Prompt cannot be empty.");
+
+            string currentUserId = User.GetUserId();
+
+            // Ставим задачу в очередь Hangfire
+            // Enqueue означает "выполнить асинхронно в фоне"
+            var jobId = BackgroundJob.Enqueue(() =>
+                _generationService.GenerateAndSaveAsync(request.Prompt, currentUserId));
+
+            return Ok(new
+            {
+                status = "Генерация началась",
+                jobId = jobId,
+                message = "Проверьте статус задачи в дашборде Hangfire (/hangfire)"
+            });
         }
 
         private static RecipeDto MapToDto(Recipe recipe)

@@ -25,6 +25,15 @@ namespace DBLayer.Repos
         {
             return await _context.Cuisines.FindAsync(id);
         }
+        public async Task<Cuisine?> GetByNameAsync(string name)
+        {
+            if (string.IsNullOrWhiteSpace(name))
+                return null;
+
+            return await _context.Cuisines
+                .AsNoTracking()
+                .FirstOrDefaultAsync(a => a.Name == name);
+        }
 
         public async Task<Cuisine> AddAsync(Cuisine cuisine)
         {
