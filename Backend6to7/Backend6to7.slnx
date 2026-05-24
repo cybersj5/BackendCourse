@@ -6,4 +6,5 @@
   <Project Path="Domain/Domain.csproj" />
   <Project Path="Infrastructure/Infrastructure.csproj" />
   <Project Path="ScooterRental/ScooterRental.Api.csproj" />
+  <Project Path="Test/Test.csproj" Id="3fcb86de-12fc-4185-86ce-ad5b509e07a2" />
 </Solution>
